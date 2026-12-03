@@ -1,10 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+<meta charset="UTF-8">
+<title>Office Blockchain Dashboard</title>
+<style>
+body {
+background-color: #0f172a;
+color: white;
+font-family: Arial;
+padding: 20px;
+}
+h1 {
+color: #38bdf8;
+}
+.status {
+background: green;
+display: inline-block;
+padding: 10px;
+border-radius: 8px;
+}
+.block {
+background: #1e293b;
+padding: 20px;
+margin-top: 20px;
+border-radius: 10px;
+border-left: 5px solid #38bdf8;
+}
+.hash {
+color: #22c55e;
+word-wrap: break-word;
+}
+.logout {
+margin-top: 20px;
+display: inline-block;
+padding: 10px;
+background: red;
+color: white;
+text-decoration: none;
+}
+</style>
 </head>
 <body>
-$END$
+<h1>
+🛡 Office Blockchain Security Dashboard
+</h1>
+<p>
+Welcome, {{ user }}
+</p>
+<a href="/logout"
+class="logout">
+Logout
+</a>
+<br><br>
+<div class="status">
+Blockchain Status:
+{{ valid }}
+</div>
+{% for block in chain %}
+<div class="block">
+<h2>
+Block {{ block.index }}
+</h2>
+<p>
+<b>Timestamp:</b>
+{{ block.timestamp }}
+</p>
+<p>
+<b>Data:</b>
+{{ block.data }}
+</p>
+<p class="hash">
+<b>Hash:</b>
+{{ block.hash }}
+</p>
+<p class="hash">
+<b>Previous Hash:</b>
+{{ block.previous_hash }}
+</p>
+</div>
+{% endfor %}
 </body>
 </html>
